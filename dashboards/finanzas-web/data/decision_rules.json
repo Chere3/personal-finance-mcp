@@ -1,0 +1,37 @@
+{
+  "decision_engine": {
+    "max_actions": 5,
+    "thresholds": {
+      "saving_rate_low": 0.1,
+      "category_share_high": 0.28,
+      "due_soon_days": 14,
+      "debt_to_income_high": 1.2,
+      "recent_net_negative": 0
+    },
+    "weights": {
+      "due_soon": 100,
+      "saving_low": 80,
+      "category_concentration": 60,
+      "debt_pressure": 70,
+      "net_negative": 50,
+      "debt_summary": 30
+    }
+  },
+  "leaks": {
+    "top_n": 5,
+    "default_cut_rate": 0.1,
+    "cut_by_category": {
+      "Restaurantes / Delivery": 0.15,
+      "Suscripciones (Netflix, Spotify...)": 0.2,
+      "Gastos imprevistos": 0.1,
+      "Ropa / Calzado": 0.12,
+      "Viajes / Vacaciones": 0.12,
+      "Supermercado": 0.07,
+      "Gasolina / Transporte": 0.07,
+      "Deudas / Créditos": 0.0,
+      "Ahorro / Inversión": 0.0,
+      "Inversiones": 0.0,
+      "Transferencia": 0.0
+    }
+  }
+}

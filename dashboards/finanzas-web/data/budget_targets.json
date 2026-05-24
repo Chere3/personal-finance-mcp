@@ -1,0 +1,14 @@
+{
+  "monthly_targets": {
+    "Supermercado": 0,
+    "Restaurantes / Delivery": 0,
+    "Gasolina / Transporte": 0,
+    "Suscripciones (Netflix, Spotify...)": 0,
+    "Educación / Cursos": 0,
+    "Compras no esenciales": 0,
+    "Ropa / Calzado": 0,
+    "Gastos imprevistos": 0,
+    "Otros": 0
+  },
+  "savings_rate_target": 0.20
+}

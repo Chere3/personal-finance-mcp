@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Finance CFO Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?v=20260505a" />
+  </head>
+  <body>
+    <header class="terminal-header">
+      <div class="terminal-title">PERSONAL FINANCE CFO DASHBOARD</div>
+      <div id="source-meta" class="terminal-meta">Cargando dataset financiero...</div>
+      <div class="header-actions">
+        <span id="finanzas-status" class="sync-badge" title="Verificando sincronización…"></span>
+        <button id="privacy-btn" class="terminal-btn" title="Ocultar datos sensibles" aria-label="Ocultar datos sensibles" onclick="if(window.togglePrivacyMode){window.togglePrivacyMode();}else{document.body.classList.toggle('privacy-on');}"><span id="privacy-icon">👁</span> <span id="privacy-label">Ocultar</span></button>
+        <button id="reload-btn" class="terminal-btn">Actualizar</button>
+      </div>
+    </header>
+
+    <section class="ticker" id="ticker-line">Inicializando métricas ejecutivas...</section>
+
+    <main class="grid">
+      <section class="panel span-12 integrity-panel" aria-label="Estado de integridad">
+        <div class="panel-title">Integridad de datos <span id="integrity-badge" class="integrity-badge">Cargando…</span></div>
+        <div id="integrity-summary" class="integrity-summary">Ejecutando lectura de hallazgos…</div>
+        <div id="integrity-warnings" class="integrity-warning-list"></div>
+      </section>
+
+      <section class="panel filters" aria-label="Filtros">
+        <div class="panel-title">Filtros de análisis</div>
+        <div class="filters-grid">
+          <label>Año<select id="year-filter"><option value="all">ALL</option></select></label>
+          <label>Mes<select id="month-filter"><option value="all">ALL</option></select></label>
+          <label>Tipo<select id="type-filter"><option value="all">ALL</option></select></label>
+          <label>Categoría<select id="category-filter"><option value="all">ALL</option></select></label>
+          <label>Método<select id="method-filter"><option value="all">ALL</option></select></label>
+          <label>Search<input id="search-filter" type="search" placeholder="desc/nota" /></label>
+        </div>
+      </section>
+
+      <section class="kpi-row">
+        <article class="panel kpi">
+          <p>INGRESOS</p><h3 id="kpi-income">$0</h3>
+          <div class="kpi-spark"><canvas id="spark-income"></canvas></div>
+        </article>
+        <article class="panel kpi">
+          <p>GASTOS</p><h3 id="kpi-expense">$0</h3>
+          <div class="kpi-spark"><canvas id="spark-expense"></canvas></div>
+        </article>
+        <article class="panel kpi">
+          <p>NETO OPERATIVO</p><h3 id="kpi-net">$0</h3>
+          <div class="kpi-spark"><canvas id="spark-net"></canvas></div>
+        </article>
+        <article class="panel kpi">
+          <p>% AHORRO <span id="kpi-saving-target-badge" class="kpi-target-badge"></span></p>
+          <h3 id="kpi-saving-rate">0%</h3>
+          <div class="kpi-spark"><canvas id="spark-saving"></canvas></div>
+          <div id="kpi-saving-trend" class="kpi-trend-line"></div>
+        </article>
+        <article class="panel kpi">
+          <p>BURN RATE</p><h3 id="kpi-burn">$0</h3>
+          <div class="kpi-spark"><canvas id="spark-burn"></canvas></div>
+        </article>
+        <article class="panel kpi">
+          <p>VOLATILIDAD</p><h3 id="kpi-volatility">0</h3>
+          <div class="kpi-spark"><canvas id="spark-volatility"></canvas></div>
+        </article>
+      </section>
+
+      <section class="panel span-4">
+        <div class="panel-title">Decisiones hoy</div>
+        <div id="decision-actions" class="insight-stack"></div>
+      </section>
+
+      <section class="panel span-4">
+        <div class="panel-title">Deudas activas <span id="active-debt-count"></span></div>
+        <ol id="active-debts" class="list"></ol>
+      </section>
+
+      <section class="panel span-4">
+        <div class="panel-title">Top fugas (potencial de recorte)</div>
+        <ol id="top-leaks" class="list"></ol>
+      </section>
+
+      <section class="panel span-8">
+        <div class="panel-title">Board summary (ejecutivo)</div>
+        <div id="board-summary" class="board-summary"></div>
+      </section>
+
+      <section class="panel span-4">
+        <div class="panel-title">Risk cockpit</div>
+        <div id="risk-cockpit" class="insight-stack"></div>
+      </section>
+
+      <section class="panel chart-panel span-8">
+        <div class="panel-title">Cashflow mensual</div>
+        <div class="chart-box"><canvas id="monthly-chart"></canvas></div>
+      </section>
+
+      <section class="panel chart-panel span-4">
+        <div class="panel-title">Mix de gasto por categoría</div>
+        <div class="chart-box"><canvas id="category-chart"></canvas></div>
+      </section>
+
+      <section class="panel span-12" id="budget-panel">
+        <div class="panel-title">
+          Presupuesto vs Real (mes actual)
+          <button id="budget-edit-btn" class="terminal-btn budget-edit-btn" onclick="window.toggleBudgetEditor()">Editar metas</button>
+        </div>
+        <div id="budget-editor" class="budget-editor hidden"></div>
+        <div id="budget-vs-actual" class="budget-grid"></div>
+      </section>
+
+      <section class="panel chart-panel span-6">
+        <div class="panel-title">Neto operativo acumulado</div>
+        <div class="chart-box"><canvas id="runrate-chart"></canvas></div>
+      </section>
+
+      <section class="panel chart-panel span-6">
+        <div class="panel-title">Gasto por método de pago</div>
+        <div class="chart-box"><canvas id="method-chart"></canvas></div>
+      </section>
+
+      <section class="panel span-4">
+        <div class="panel-title">Detección de anomalías</div>
+        <div class="table-wrap compact">
+          <table>
+            <thead><tr><th>Fecha</th><th>Descripción</th><th>Monto</th><th>Z-Score</th></tr></thead>
+            <tbody id="anomaly-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel span-6">
+        <div class="panel-title">Proyección 30/60 días</div>
+        <div class="chart-box"><canvas id="forecast-chart"></canvas></div>
+      </section>
+
+      <section class="panel span-6">
+        <div class="panel-title">Quadrants de economía personal</div>
+        <div class="chart-box"><canvas id="quadrant-chart"></canvas></div>
+      </section>
+
+      <section class="panel span-8">
+        <div class="panel-title">Estado de resultados mensual (personal)</div>
+        <div class="table-wrap compact">
+          <table>
+            <thead>
+              <tr><th>Mes</th><th>Ingresos</th><th>Gastos</th><th>Neto</th><th>% Ahorro</th></tr>
+            </thead>
+            <tbody id="pnl-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel span-4">
+        <div class="panel-title">Insights CFO</div>
+        <div id="cfo-insights" class="insight-stack"></div>
+      </section>
+
+      <section class="panel span-12">
+        <div class="panel-title">Detalle de transacciones <span id="table-count"></span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Tipo</th><th>Monto</th><th>Método</th>
+              </tr>
+            </thead>
+            <tbody id="tx-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="./app.js?v=20260505a"></script>
+  </body>
+</html>

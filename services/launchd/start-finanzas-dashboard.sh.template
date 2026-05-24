@@ -1,0 +1,12 @@
+#!/bin/zsh
+set -euo pipefail
+
+DASH_DIR="__HOME__/Library/CloudStorage/OneDrive-Personal/Documentos/finanzas-dashboard"
+SERVER_SCRIPT="$DASH_DIR/scripts/dashboard_server.py"
+LOG_DIR="__HOME__/.hermes/logs"
+
+mkdir -p "$LOG_DIR"
+cd "$DASH_DIR"
+
+# Arranca servidor con endpoint /refresh para que el botón "Recargar datos" exporte Excel→JSON en vivo
+exec /usr/bin/python3 "$SERVER_SCRIPT" --host 127.0.0.1 --port 8787

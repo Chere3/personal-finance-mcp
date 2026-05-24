@@ -1,0 +1,68 @@
+# Datos personales — NUNCA commit
+*.xlsx
+*.xls
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Datos exportados (contienen RFC, CLABE, montos, descripciones reales)
+**/data/transacciones.json
+**/data/transacciones*.bak
+**/data/integrity_report.json
+**/data/nu_ingest_state.json
+**/.transacciones*.json
+**/.ai_cache.json
+**/.insights_cache.json
+
+# Backups
+backups/
+**/backup_*
+**/*.backup_*
+**/Finanzas_*.backup_*
+
+# Secrets / env
+.env
+.env.local
+*.env
+
+# Logs
+logs/
+*.log
+*.err.log
+**/.hermes/logs/
+
+# PDFs y capturas de bancos
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.heic
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Lock files de Office / OneDrive
+.~lock.*
+~$*
+
+# SKILL.md personalizado — solo el .template se trackea
+skill/finanzas-diego/SKILL.md
+
+# Legacy privado
+legacy/jita_dashboard_v2.py
+legacy/jita*
